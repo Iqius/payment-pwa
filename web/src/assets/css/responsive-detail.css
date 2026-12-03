@@ -1,0 +1,120 @@
+/* ===== Responsif: halaman detail approval / verifikasi (HP & tablet) ===== */
+@media (max-width: 900px) {
+  body.form-page-body {
+    display: block; height: auto; min-height: 100vh; padding: 0; background: #fff;
+  }
+  .form-main-container {
+    width: 100%; height: auto; min-height: 100vh; border-radius: 0; box-shadow: none; overflow: visible;
+  }
+  .form-main-container .step-content { overflow: visible !important; }
+
+  /* Header */
+  .form-header { flex-wrap: wrap; gap: 10px; padding: 12px 56px 8px 12px; position: relative; }
+  .header-container { flex: 1 1 100%; min-width: 0; }
+  .icon-building { font-size: 30px; }
+  .header-center, .header-center.align-end {
+    flex: 1 1 100%; margin-left: 0; border-radius: 14px; padding: 8px 14px; gap: 12px;
+    justify-content: space-between; flex-wrap: wrap;
+  }
+  .info-pill { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .info-pill .label { font-size: 10px; }
+  .info-pill .value { font-size: 12px; }
+  .header-right { position: absolute; top: 10px; right: 10px; gap: 0; }
+  .header-right .stepper:empty { display: none; }
+  .close-form-btn { width: 40px; height: 40px; font-size: 22px; }
+
+  /* Bar "Anggaran Kegiatan Dipilih" */
+  .step2-info-bar { padding: 0 12px; margin-top: 4px; }
+  .info-item { flex-wrap: wrap; gap: 4px 10px; }
+  .info-value { white-space: normal; }
+
+  /* Grid utama: satu kolom */
+  .step4-main-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 10px; overflow: visible; }
+  .step4-main-grid > * { min-width: 0; }
+  .s5-verifikasi-card { max-height: none; }
+  .info-row-inline, .info-row { gap: 12px; flex-wrap: wrap; }
+  .s5-info-value { text-align: right; overflow-wrap: anywhere; }
+
+  /* Tab ikon: jadi bar horizontal yang menempel di atas */
+  .s5-middle-panel {
+    flex-direction: row; justify-content: flex-start; align-items: center; height: auto; gap: 8px;
+    position: sticky; top: 0; z-index: 30; background: #fff; padding: 8px 10px; margin: 0 -10px;
+    overflow-x: auto; box-shadow: 0 2px 6px rgba(0,0,0,.06);
+  }
+  .s5-icon-btn { width: 44px; height: 44px; flex: 0 0 auto; }
+
+  /* Panel kanan */
+  .s5-right-panel { height: auto; overflow: visible; }
+  .s5-right-panel > .s5-header, footer.s5-header { flex-direction: column; align-items: stretch; padding: 8px; }
+  .s5-right-content { padding: 8px; overflow-x: auto; }
+  .main-container { flex-direction: column; max-width: none; gap: 10px; }
+  .main-container > * { width: 100%; box-sizing: border-box; }
+  .s5-list-container { height: auto; max-height: none; overflow: visible; padding: 10px; }
+  .sidebar { width: 100%; }
+
+  /* Ringkasan total & metode pembayaran */
+  .header-summary { flex-wrap: wrap; justify-content: stretch; }
+  .header-summary > div:not(:last-child) { border-right: 0; }
+  .action-group-box { width: 100%; box-sizing: border-box; justify-content: space-around; flex-wrap: wrap; }
+  .action-group-box + .step4-summary-box { margin-left: 0; }
+  .step4-summary-box { flex: 1 1 45%; min-width: 0; padding: 8px 10px; }
+  .summary-title { font-size: 10px; white-space: normal; }
+  .summary-amount { font-size: 13px; }
+  .btn-toggle, .btn-static { height: 40px; min-width: 100px; }
+
+  /* Tombol aksi menempel di bawah layar */
+  .form-footer {
+    position: sticky; bottom: 0; z-index: 40; padding: 0; background: #fff;
+    box-shadow: 0 -2px 8px rgba(0,0,0,.08); padding-bottom: env(safe-area-inset-bottom);
+  }
+  .action-footer { padding: 10px 12px; gap: 10px; }
+  .action-footer .right-actions { flex: 1; }
+  .btn-action { min-height: 44px; font-size: 14px; flex: 1; width: 100%; }
+
+  /* Modal: layar penuh */
+  .custom-modal-overlay, .app-modal-overlay { padding: 0; align-items: stretch; }
+  .custom-modal-container, .app-modal-container {
+    max-width: none; width: 100%; max-height: 100vh; height: 100%; border-radius: 0; padding: 12px;
+  }
+  .app-modal-container { padding: 0; }
+  .custom-modal-body { flex-direction: column; gap: 12px; }
+  .step3-middle-panel, .step3-right-panel { flex: none; width: 100%; max-width: none; box-sizing: border-box; }
+  .preview-card { height: auto; }
+  .preview-image-container { height: auto; min-height: 220px; }
+  .app-modal-body { padding: 12px; }
+  .app-modal-footer { padding: 12px; gap: 16px; position: sticky; bottom: 0; background: #fff; }
+  .btn-action-approve, .btn-action-reject { flex: 1; height: 44px; width: auto; }
+}
+
+@media (max-width: 520px) {
+  .file-grid-2col { grid-template-columns: 1fr; }
+  .table-footer-pagination { flex-direction: column; gap: 8px; }
+}
+
+/* Baris rincian (orang | komponen | rekening | nominal | status) -> grid 2 kolom */
+@media (max-width: 900px) {
+  .s5-list-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: stretch;
+    padding: 8px; border: 1px solid #e5edf5; border-radius: 10px; margin-bottom: 8px; }
+  .s5-list-row > .person-card { grid-column: 1 / -1; flex: none; }
+  .s5-list-row > .component-card { grid-column: 1 / 2; height: auto; min-height: 36px; }
+  .s5-list-row > .bank-card { grid-column: 1 / -1; flex: none; }
+  .s5-list-row > .amount-card { grid-column: 1 / 3; flex: none; }
+  .s5-list-row > .status-btn { grid-column: 3 / 4; align-self: center; width: 40px; height: 40px; }
+  .s5-list { gap: 8px; }
+}
+
+/* Modal rincian (Perorangan / Badan Usaha) */
+@media (max-width: 900px) {
+  .s4-dynamic-header-row { flex-direction: column; flex-wrap: wrap; gap: 8px; padding: 8px 4px; }
+  .s4-dynamic-header-row .header-col { flex: none; width: 100%; }
+  .sdh-details { flex-wrap: wrap; gap: 8px 14px; }
+  .sdh-item span { font-size: 10px; }
+  .sdh-item strong { font-size: 11px; }
+  .bank-top-box, .total-top-box { height: auto; min-height: 42px; }
+  .detil-perjalanan-body { gap: 10px; }
+  .detil-row { gap: 10px; flex-wrap: wrap; }
+  .s4-kuitansi-area { padding: 8px 4px; overflow: visible; }
+  /* Tabel kuitansi Badan Usaha lebar: geser horizontal */
+  .kw-list { overflow-x: auto; }
+  .kw-list > .kw-table-columns-header, .kw-list > .kw-scroll-list-area { min-width: 860px; }
+}

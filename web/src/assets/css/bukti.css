@@ -1,0 +1,75 @@
+/* Foto bukti + hasil pencocokan dengan rincian (Lengkapi Bukti, Review, halaman verifikator) */
+
+/* chip status: ok = cocok, bad = berbeda, warn = cek manual, none = belum ada foto */
+.bk-chip{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap;background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
+.bk-chip.ok{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.bk-chip.bad{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+.bk-chip.warn{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.bk-chip.none{background:#f8fafc;color:#64748b;border-color:#e2e8f0;border-style:dashed}
+
+/* info draft */
+.bk-info{display:flex;flex-direction:column;gap:4px}
+.bk-keperluan{margin:0 0 4px!important;color:var(--tx)!important;font-weight:600;font-size:13px!important;line-height:1.4}
+.bk-info-row{display:flex;justify-content:space-between;font-size:13px}.bk-info-row span{color:var(--mu)}
+.bk-ambil{min-height:52px;font-size:15px}
+.bk-proses{display:flex;align-items:center;gap:8px;justify-content:center;margin:0;color:var(--c);font-weight:600;font-size:13px}
+.bk-spin{width:14px;height:14px;border-radius:50%;border:2px solid #bcd9ee;border-top-color:var(--c);animation:bk-putar .8s linear infinite}
+@keyframes bk-putar{to{transform:rotate(360deg)}}
+
+/* daftar nota / komponen per penerima */
+.bk-grup,.bk-lepas{display:flex;flex-direction:column;gap:6px}
+.bk-grup h4,.bk-lepas h4{display:flex;flex-direction:column;gap:1px;margin:0 0 4px}
+.bk-grup h4 small{font-weight:500;color:var(--mu);font-size:12px}
+.bk-target,.bk-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--bd);border-left-width:4px;border-radius:10px;background:#fff;padding:8px 10px;font:inherit;color:var(--tx);cursor:pointer;min-height:60px}
+.bk-target.ok,.bk-item.ok{border-left-color:#22c55e}
+.bk-target.bad,.bk-item.bad{border-left-color:#ef4444;background:#fffafa}
+.bk-target.warn,.bk-item.warn{border-left-color:#f59e0b}
+.bk-target.none,.bk-item.none{border-left-color:#cbd5e1}
+.bk-target.pilih{border-color:var(--c);background:var(--c-soft)}
+.bk-kosong{display:flex;align-items:center;justify-content:center;font-size:18px;border:1.5px dashed #cbd5e1;box-sizing:border-box}
+.bk-item-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bk-item-info strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-item-info small{color:var(--mu);font-size:12px}
+.bk-beda{color:#991b1b!important;overflow-wrap:anywhere}
+.bk-item.ok .bk-beda,.bk-item.none .bk-beda{color:var(--mu)!important}
+.bk-uji{align-self:center;color:var(--mu);font-size:12px;padding:8px}
+
+/* ringkasan jumlah (bisa diketuk untuk menyaring) */
+.bk-ringkas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bk-count{display:flex;flex-direction:column;align-items:center;gap:1px;border:1.5px solid var(--bd);background:#fff;border-radius:12px;padding:8px 4px;font:inherit;cursor:pointer;min-height:58px}
+.bk-count strong{font-size:18px}.bk-count span{font-size:10.5px;color:var(--mu);text-align:center;line-height:1.2}
+.bk-count.ok strong{color:#166534}.bk-count.bad strong{color:#b91c1c}.bk-count.warn strong{color:#b45309}.bk-count.none strong{color:#64748b}
+.bk-count.nol{opacity:.55}
+.bk-count.on{border-color:var(--c);background:var(--c-soft);opacity:1}
+.bk-semua-ok{color:#166534!important;font-weight:600}
+
+/* tabel perbandingan */
+.bk-sub{margin:0;color:var(--mu);font-size:12px}
+.bk-preview-kecil{max-height:26dvh}
+.bk-status-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}.bk-status-line small{color:var(--mu);font-size:12px}
+.bk-banding table{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+.bk-banding th,.bk-banding td{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.bk-banding thead th{color:var(--mu);font-weight:600;font-size:11px}
+.bk-banding tbody th{width:68px;color:var(--mu);font-weight:600}
+.bk-banding tr.bad td{background:#fef2f2}.bk-banding tr.bad td:last-child{color:#991b1b;font-weight:700}
+.bk-cek{display:block;font-style:normal;font-size:10.5px;font-weight:700;margin-top:2px}
+.bk-cek.ok{color:#166534}.bk-cek.bad{color:#b91c1c}.bk-cek.warn{color:#b45309}.bk-cek.none{color:#94a3b8}
+
+/* kartu dokumen & verifikator */
+.dc-bukti{margin:4px 0 0}
+.ma-uji{font-size:10px;font-weight:700;background:rgba(0,0,0,.12);border-radius:99px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+.bk-alasan{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;font-size:13px;color:#1e3a8a}
+.bk-alasan strong{display:block;margin-bottom:2px}
+.bk-waktu{color:var(--mu);font-size:11px;margin:0}
+.dd-bukti-ring{display:flex;flex-wrap:wrap;gap:6px}
+.dd-bukti-card{text-align:left;font:inherit;color:inherit;cursor:pointer}
+.dd-tabs:has(> :nth-child(5)){grid-template-columns:repeat(5,auto)}
+
+/* Notifikasi singkat (toast). Style dasarnya dulu ada di style-popup.css yang tidak dimuat di versi Vue,
+   sehingga toast tampil sebagai teks polos. Posisi per halaman tetap dari .fm-toast / .ma-toast. */
+.toast{display:none;align-items:center;justify-content:center;gap:8px;background:#0f172a;color:#fff;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:600;line-height:1.35;box-shadow:0 8px 24px rgba(15,23,42,.25);z-index:70;pointer-events:none;animation:bk-muncul .2s ease-out}
+.toast.show{display:flex}
+@keyframes bk-muncul{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bk-item.warn .bk-beda{color:#92400e!important}
+.bk-hint{margin:0;font-size:12px;color:#1f4e79;background:#e9f3fa;border-radius:8px;padding:6px 8px}
+.bk-review{display:flex;flex-direction:column;gap:6px}.bk-review p{margin:0}

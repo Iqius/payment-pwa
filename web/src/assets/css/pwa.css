@@ -1,0 +1,89 @@
+/* Tambahan khusus PWA (tidak ada di css lama) */
+.toast.show { display: flex; }
+.offline-banner {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 9999;
+  background: #b45309; color: #fff; text-align: center; padding: 6px 12px; font-size: 13px;
+}
+.update-banner {
+  position: fixed; right: 16px; bottom: 16px; z-index: 9999; background: #1e60aa; color: #fff;
+  padding: 10px 14px; border-radius: 10px; display: flex; gap: 12px; align-items: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,.2); font-size: 14px;
+}
+.update-banner button { background: #fff; color: #1e60aa; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-weight: 600; }
+.loading-row { text-align: center; padding: 24px; color: #94a3b8; }
+
+/* Area unggah struk */
+.struk-upload {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; height: 100%; min-height: 140px; box-sizing: border-box; padding: 16px; text-align: center;
+  border: 1.6px dashed #93c5fd; border-radius: 8px; background: #f8fbff; color: #475569; cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.struk-upload:hover, .preview-image-container.is-dragover .struk-upload { background: #eaf4ff; border-color: #226da8; }
+.struk-upload i { font-size: 28px; color: #226da8; }
+.struk-upload strong { font-size: 12px; color: #1e293b; }
+.struk-upload span { font-size: 10px; color: #64748b; }
+.struk-upload.is-busy { opacity: .6; pointer-events: none; }
+.struk-actions { display: flex; gap: 8px; justify-content: flex-end; padding: 0 9.6px 9.6px; }
+.struk-actions .btn { cursor: pointer; }
+
+/* ===== Responsif: daftar dokumen ===== */
+.doc-cards { display: none; }
+
+.doc-card {
+  background: #fff; border: 1px solid #dbe5ef; border-radius: 12px; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.doc-card-head { display: flex; align-items: center; gap: 10px; }
+.doc-card-id { font-weight: 700; font-size: 13px; color: #1e60aa; word-break: break-all; }
+.doc-card-badge { margin-left: auto; flex-shrink: 0; }
+.doc-card-title { margin: 0; font-size: 12.5px; line-height: 1.45; color: #334155; }
+.doc-card-meta { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.doc-card-meta > div { min-width: 0; }
+.doc-card-meta .wide { grid-column: 1 / -1; }
+.doc-card-meta dt { font-size: 10.5px; color: #8c98a4; }
+.doc-card-meta dd { margin: 0; font-size: 12px; color: #1e293b; overflow-wrap: anywhere; }
+.doc-card-foot { display: flex; align-items: center; justify-content: space-between; border-top: 1px dashed #dbe5ef; padding-top: 8px; }
+.doc-card-amount { font-size: 14px; color: #0f172a; }
+.doc-card-open { font-size: 12px; font-weight: 600; color: #1e60aa; text-decoration: none; }
+.doc-card .row-checkbox { width: 20px; height: 20px; }
+
+@media (max-width: 860px) {
+  body { padding: 10px; }
+  .header-section { flex-wrap: wrap; gap: 8px; max-width: none; }
+  .header-section .page-title { flex: 1 1 100%; }
+  .header-section .main-button { flex: 1 1 auto; justify-content: center; min-height: 40px; }
+  .page-banner { padding: 12px; border-radius: 10px; }
+
+  .filter-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .filter-group, #main-menu-grid .filter-group { flex-wrap: wrap; align-items: stretch; gap: 8px; width: 100%; }
+  .filter-group > * { flex: 1 1 140px; min-width: 0; }
+  .filter-group .base-textbox, .filter-group .base-dropbox { width: 100%; box-sizing: border-box; font-size: 14px; min-height: 40px; }
+  .status-select { width: auto; }
+  #main-menu-grid .filter-group .search-group, .search-group { margin-left: 0; flex: 1 1 100%; }
+  .search-box { width: 100%; box-sizing: border-box; }
+
+  /* Tab kategori: satu baris yang bisa digeser */
+  .banner { flex: 1 1 100%; margin-top: 0; padding: 0; box-shadow: none; overflow: hidden; }
+  .tab-group { overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
+  .tab-group::-webkit-scrollbar { display: none; }
+  .tab-btn, .tab-btn.active { width: auto; flex: 0 0 auto; white-space: nowrap; border-radius: 9999px; margin-bottom: 0; padding: 8px 14px; }
+  .tab-btn.active::after { display: none; }
+
+  /* Tabel -> kartu */
+  .base-card.table-container { min-width: 0; max-height: none; overflow: visible; background: transparent; border: 0; box-shadow: none; }
+  .table-container .data-table { display: none; }
+  .doc-cards { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 10px; }
+  .doc-cards .loading-row { margin: 0; }
+
+  .table-footer.outline { border-width: 1px; border-radius: 10px; flex-direction: column; gap: 10px; padding: 10px; position: static; }
+  .pagination-info { flex-wrap: wrap; justify-content: center; }
+  .page-btn { padding: 8px 10px; font-size: 13px; }
+
+  .modal-content { padding: 16px; max-height: 92vh; overflow-y: auto; }
+  .pengajuan-card p { font-size: 12px; }
+}
+
+/* Tombol berupa <router-link>: tanpa garis bawah, teks tidak miring */
+a.main-button { text-decoration: none; }
+.main-button > i:not([class*="fa-"]) { font-style: normal; }

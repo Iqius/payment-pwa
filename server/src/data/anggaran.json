@@ -1,0 +1,92 @@
+[
+ {
+  "idAnggaran": "202571PB620",
+  "kategori": "BPJS",
+  "judul": "Monitoring, Kontrol dan Evaluasi Proses Pengadaan di Kantor Cabang",
+  "saldo": 2610000000
+ },
+ {
+  "idAnggaran": "202570RH620",
+  "kategori": "SKP",
+  "judul": "Monitoring, Kontrol dan Evaluasi Proses Pengadaan di Kantor Cabang",
+  "saldo": 3300000000
+ },
+ {
+  "idAnggaran": "202671PB633",
+  "kategori": "BPJS",
+  "judul": "Pengembangan Kompetensi SDM Bidang Keuangan",
+  "saldo": 1250000000
+ },
+ {
+  "idAnggaran": "202572RH646",
+  "kategori": "SKP",
+  "judul": "Penyelenggaraan Rapat Koordinasi Nasional",
+  "saldo": 7580000000
+ },
+ {
+  "idAnggaran": "202673PB659",
+  "kategori": "BPJS",
+  "judul": "Pemeliharaan Gedung dan Sarana Kantor",
+  "saldo": 4250000000
+ },
+ {
+  "idAnggaran": "202673RH659",
+  "kategori": "SKP",
+  "judul": "Pemeliharaan Gedung dan Sarana Kantor",
+  "saldo": 5100000000
+ },
+ {
+  "idAnggaran": "202574PB672",
+  "kategori": "BPJS",
+  "judul": "Sosialisasi Program Jaminan Sosial",
+  "saldo": 1780000000
+ },
+ {
+  "idAnggaran": "202675RH685",
+  "kategori": "SKP",
+  "judul": "Pengadaan Alat Tulis dan Perlengkapan Kantor",
+  "saldo": 1120000000
+ },
+ {
+  "idAnggaran": "202576PB698",
+  "kategori": "BPJS",
+  "judul": "Kunjungan Kerja Kantor Wilayah",
+  "saldo": 880000000
+ },
+ {
+  "idAnggaran": "202576RH698",
+  "kategori": "SKP",
+  "judul": "Kunjungan Kerja Kantor Wilayah",
+  "saldo": 400000000
+ },
+ {
+  "idAnggaran": "202677PB711",
+  "kategori": "BPJS",
+  "judul": "Audit Internal Tata Kelola Keuangan",
+  "saldo": 4310000000
+ },
+ {
+  "idAnggaran": "202578RH724",
+  "kategori": "SKP",
+  "judul": "Pengelolaan Layanan Contact Center 175",
+  "saldo": 5820000000
+ },
+ {
+  "idAnggaran": "202679PB737",
+  "kategori": "BPJS",
+  "judul": "Kegiatan Kehumasan dan Publikasi",
+  "saldo": 3160000000
+ },
+ {
+  "idAnggaran": "202679RH737",
+  "kategori": "SKP",
+  "judul": "Kegiatan Kehumasan dan Publikasi",
+  "saldo": 8390000000
+ },
+ {
+  "idAnggaran": "202634RH780",
+  "kategori": "SKP",
+  "judul": "Monitoring, Kontrol dan Evaluasi Proses Pengadaan di Kantor Cabang",
+  "saldo": 750000000
+ }
+]
