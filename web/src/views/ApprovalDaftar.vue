@@ -23,7 +23,9 @@ async function muatJumlah() {
     try { jumlah[k] = (await api.list({ view: "approval", kategori: k, q: filters.q, page: 1, pageSize: 1 })).total; } catch { /* abaikan */ }
   }));
 }
-watch(() => [result.total, filters.kategori], muatJumlah);
+// Dihitung ulang setiap kali daftar selesai dimuat (items selalu array baru), bukan hanya saat total berubah:
+// bila total tetap (mis. 0 -> 0 setelah dokumen terakhir disetujui), angka tab lain tetap diperbarui.
+watch(() => result.items, muatJumlah);
 
 const TAB = [
   { k: "belumDisetujui", t: "Belum Disetujui", ikon: "jam", test: "seg-belum" },

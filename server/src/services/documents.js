@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { getAnggaran, pakaiAnggaran } from "./anggaran.js";
 import { getDiprosesOleh, getStatus, isBelumDisetujui, isDisetujui } from "./rules.js";
 import { hitungPencocokan } from "./cocok.js";
-import { PENYETUJU, buatKode, sidikDokumen } from "./tte.js";
+import { PENYETUJU, buatKode, cekPassword, sidikDokumen } from "./tte.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const UPLOAD_DIR = join(here, "../../uploads/struk");
@@ -115,10 +115,16 @@ export function verifyDocument(id) {
 
 const bolehApprove = (item) => getStatus(item) === "submitted" && item.verified;
 
-// Pratinjau TTE: siapkan kode (dipakai ulang selama dokumen belum disetujui / disubmit ulang)
-export function pratinjauTte(id) {
+const wajibPassword = (password) => {
+  if (!password) throw new HttpError(400, "Password wajib diisi untuk tanda tangan elektronik");
+  if (!cekPassword(password)) throw new HttpError(401, "Password salah");
+};
+
+// Pratinjau TTE: password diperiksa dulu, baru kode disiapkan (dipakai ulang selama dokumen belum disetujui / disubmit ulang)
+export function pratinjauTte(id, opts = {}) {
   const item = getDocument(id);
   if (!bolehApprove(item)) throw new HttpError(409, "Dokumen belum terverifikasi atau sudah diproses");
+  wajibPassword(opts.password);
   if (!item.tteDraft) item.tteDraft = buatKode();
   return { kode: item.tteDraft, nama: PENYETUJU.nama, jabatan: PENYETUJU.jabatan };
 }
@@ -129,6 +135,7 @@ export function approveDocument(id, opts = {}) {
   if (!bolehApprove(item)) {
     throw new HttpError(409, "Dokumen belum terverifikasi atau sudah diproses");
   }
+  wajibPassword(opts.password);
   const kode = opts.kode && opts.kode === item.tteDraft ? opts.kode : item.tteDraft || buatKode();
   item.status = "Approved";
   item.penyetuju = CURRENT_APPROVER;

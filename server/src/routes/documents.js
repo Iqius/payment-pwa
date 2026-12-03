@@ -47,8 +47,8 @@ router.get("/:id/pencairan.pdf", async (req, res, next) => {
 });
 
 router.post("/:id/verify", (req, res) => res.json(svc.verifyDocument(req.params.id)));
-router.get("/:id/tte", (req, res) => res.json(svc.pratinjauTte(req.params.id)));
-router.post("/:id/approve", (req, res) => res.json(svc.approveDocument(req.params.id, { kode: req.body?.kode })));
+router.post("/:id/tte", (req, res) => res.json(svc.pratinjauTte(req.params.id, { password: req.body?.password })));
+router.post("/:id/approve", (req, res) => res.json(svc.approveDocument(req.params.id, { kode: req.body?.kode, password: req.body?.password })));
 router.post("/:id/return", (req, res) => res.json(svc.returnDocument(req.params.id, req.body?.note)));
 
 router.post("/:id/struk", (req, res, next) => {

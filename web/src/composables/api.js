@@ -29,8 +29,8 @@ export const api = {
   list: (params) => request(`/documents?${qs(params)}`),
   get: (id) => request(`/documents/${encodeURIComponent(id)}`),
   verify: (id) => request(`/documents/${encodeURIComponent(id)}/verify`, { method: "POST" }),
-  approve: (id, kode) => request(`/documents/${encodeURIComponent(id)}/approve`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kode }) }),
-  pratinjauTte: (id) => request(`/documents/${encodeURIComponent(id)}/tte`),
+  approve: (id, kode, password) => request(`/documents/${encodeURIComponent(id)}/approve`, { method: "POST", body: JSON.stringify({ kode, password }) }),
+  pratinjauTte: (id, password) => request(`/documents/${encodeURIComponent(id)}/tte`, { method: "POST", body: JSON.stringify({ password }) }),
   cekTte: (kode) => request(`/tte/${encodeURIComponent(kode)}`),
   returnDoc: (id, note) =>
     request(`/documents/${encodeURIComponent(id)}/return`, { method: "POST", body: JSON.stringify({ note }) }),

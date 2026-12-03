@@ -4,9 +4,14 @@
 //   (hash SHA-256 isi penting dokumen). QR berisi alamat cek keaslian: <web>/tte/<kode>.
 // - Cek keaslian: kode dicari, lalu sidik dihitung ulang -> "utuh" bila isi dokumen tidak berubah sejak ditandatangani.
 // Catatan: ini bukan sertifikat elektronik resmi (BSrE/PSrE); hanya penanda persetujuan yang bisa diverifikasi di aplikasi.
-import { createHash, randomBytes } from "node:crypto";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
 export const PENYETUJU = { nama: "Aldi Suadana", jabatan: "Kepala Bidang Keuangan" };
+
+// Password penandatangan (wajib diisi sebelum TTE dibubuhkan). Atur lewat env TTE_PASSWORD; default untuk demo: 123456
+const hash = (s) => createHash("sha256").update(String(s ?? "")).digest();
+const HASH_PASSWORD = hash(process.env.TTE_PASSWORD || "123456");
+export const cekPassword = (password) => !!password && timingSafeEqual(hash(password), HASH_PASSWORD);
 
 export const buatKode = () => randomBytes(6).toString("hex").toUpperCase(); // 12 karakter, mis. 3F9A0C1B22DE
 

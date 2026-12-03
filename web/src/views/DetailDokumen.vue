@@ -104,8 +104,11 @@ function hapusDibaca() {
   } catch { /* abaikan */ }
 }
 function muatDibaca() {
-  dibaca.pengajuan = false;
-  dibaca.pencairan = false;
+  // Dokumen yang sudah disetujui pasti sudah dibaca: langsung hijau, tidak perlu dibuka lagi
+  const selesai = ["approved", "done"].includes(statusClass(doc.value?.status));
+  dibaca.pengajuan = selesai;
+  dibaca.pencairan = selesai;
+  if (selesai) return;
   try {
     const v = JSON.parse(sessionStorage.getItem(kunciBaca()) || "{}");
     dibaca.pengajuan = !!v.pengajuan;
@@ -119,8 +122,11 @@ function tandaiDibaca(k) {
 const viewer = ref(null); // "pengajuan" | "pencairan" | null
 const pdfSiap = ref(false);
 const pdfGagal = ref("");
+// Dokumen yang sudah disetujui: kedua dokumen bisa langsung dibuka (tanpa urutan)
+const sudahTtd = computed(() => ["approved", "done"].includes(sc.value));
+const terkunci = computed(() => !sudahTtd.value && !dibaca.pengajuan);
 function bukaDok(k) {
-  if (k === "pencairan" && !dibaca.pengajuan) return show("Buka Dokumen Pengajuan dulu");
+  if (k === "pencairan" && terkunci.value) return show("Buka Dokumen Pengajuan dulu");
   pdfSiap.value = false;
   pdfGagal.value = "";
   viewer.value = k;
@@ -202,24 +208,58 @@ async function run(action, okMessage) {
     busy.value = false;
   }
 }
-const onApprove = () => {
-  if (!isVerifikasi.value && !bolehApprove.value) return show("Buka kedua dokumen dulu");
-  return run(() => (isVerifikasi.value ? api.verify(props.id) : api.approve(props.id)), isVerifikasi.value ? "Dokumen terverifikasi" : "Dokumen disetujui");
-};
+const onApprove = () => run(() => api.verify(props.id), "Dokumen terverifikasi");
 // ---------- Approval: Tanda Tangan Elektronik (QR) ----------
 const sheetTte = ref(false);
-const tte = ref(null); // pratinjau {kode, nama, jabatan}
-async function bukaTte() {
+// Langkah 1: masukkan password (diperiksa server). Langkah 2: pratinjau QR lalu Tanda Tangan.
+const tte = ref(null); // pratinjau {kode, nama, jabatan}; null = masih di langkah password
+const passwordTte = ref("");
+const lihatPassword = ref(false);
+const errPassword = ref("");
+function bukaTte() {
   if (!bolehApprove.value) return show("Buka kedua dokumen dulu");
+  tte.value = null;
+  passwordTte.value = "";
+  errPassword.value = "";
+  lihatPassword.value = false;
+  sheetTte.value = true;
+}
+function tutupTte() {
+  sheetTte.value = false;
+  tte.value = null;
+  passwordTte.value = "";
+}
+async function cekPasswordTte() {
+  if (busy.value) return;
+  if (!passwordTte.value) return (errPassword.value = "Password wajib diisi");
+  errPassword.value = "";
+  busy.value = true;
   try {
-    tte.value = await api.pratinjauTte(props.id);
-    sheetTte.value = true;
+    tte.value = await api.pratinjauTte(props.id, passwordTte.value);
   } catch (e) {
-    show(e.message);
+    errPassword.value = e.message;
+    passwordTte.value = "";
+  } finally {
+    busy.value = false;
   }
 }
-const tandaTangan = () => run(() => api.approve(props.id, tte.value?.kode), "Dokumen disetujui & ditandatangani");
-const disetujui = computed(() => statusClass(doc.value?.status) === "approved");
+async function tandaTangan() {
+  if (busy.value || !tte.value) return;
+  busy.value = true;
+  try {
+    doc.value = await api.approve(props.id, tte.value?.kode, passwordTte.value);
+    passwordTte.value = "";
+    sheetTte.value = false;
+    hapusDibaca();
+    show("Dokumen disetujui & ditandatangani");
+    setTimeout(() => router.push({ name: gridRoute.value }), 600);
+  } catch (e) {
+    show(e.message);
+  } finally {
+    busy.value = false;
+  }
+}
+const disetujui = sudahTtd;
 
 const onReturn = () => {
   if (!confirm("Kembalikan dokumen ke pengaju untuk diperbaiki?")) return;
@@ -292,16 +332,18 @@ watch(() => props.id, load);
 
           <div class="ma-card dd-dok" data-test="kartu-dokumen">
             <h3>Dokumen</h3>
-            <p class="dd-dok-hint">Buka kedua dokumen secara berurutan sebelum menyetujui.</p>
+            <p class="dd-dok-hint">{{ sudahTtd ? "Dokumen sudah disetujui. Tanda tangan elektronik ada di bagian bawah setiap dokumen." : "Buka kedua dokumen secara berurutan sebelum menyetujui." }}</p>
             <button type="button" class="dd-dok-item" :class="{ done: dibaca.pengajuan }" data-test="dok-pengajuan" @click="bukaDok('pengajuan')">
               <i class="dd-dok-no">{{ "1" }}</i>
               <span class="dd-dok-info"><strong>Dokumen Pengajuan</strong><small>Rincian biaya {{ rincian.length }} penerima</small></span>
-              <em class="bk-chip" :class="dibaca.pengajuan ? 'ok' : 'none'">{{ dibaca.pengajuan ? "Sudah dilihat" : "Belum dilihat" }}</em>
+              <em v-if="sudahTtd" class="bk-chip ok">Ditandatangani</em>
+              <em v-else class="bk-chip" :class="dibaca.pengajuan ? 'ok' : 'none'">{{ dibaca.pengajuan ? "Sudah dilihat" : "Belum dilihat" }}</em>
             </button>
-            <button type="button" class="dd-dok-item" :class="{ done: dibaca.pencairan, kunci: !dibaca.pengajuan }" :aria-disabled="!dibaca.pengajuan" data-test="dok-pencairan" @click="bukaDok('pencairan')">
-              <i class="dd-dok-no">{{dibaca.pengajuan ? "2" : "🔒" }}</i>
+            <button type="button" class="dd-dok-item" :class="{ done: dibaca.pencairan, kunci: terkunci }" :aria-disabled="terkunci" data-test="dok-pencairan" @click="bukaDok('pencairan')">
+              <i class="dd-dok-no">{{ terkunci ? "🔒" : "2" }}</i>
               <span class="dd-dok-info"><strong>Dokumen Pelengkap</strong><small>{{ jumlahPencairan }} dokumen digabung jadi 1 PDF</small></span>
-              <em class="bk-chip" :class="dibaca.pencairan ? 'ok' : 'none'">{{ dibaca.pencairan ? "Sudah dilihat" : dibaca.pengajuan ? "Belum dilihat" : "Terkunci" }}</em>
+              <em v-if="sudahTtd" class="bk-chip ok">Ditandatangani</em>
+              <em v-else class="bk-chip" :class="dibaca.pencairan ? 'ok' : 'none'">{{ dibaca.pencairan ? "Sudah dilihat" : terkunci ? "Terkunci" : "Belum dilihat" }}</em>
             </button>
           </div>
 
@@ -419,7 +461,7 @@ watch(() => props.id, load);
       </footer>
 
       <!-- Approval: penampil dokumen -->
-      <DokViewer v-if="viewer === 'pengajuan'" title="Dokumen Pengajuan" :sub="`${doc.id} · ${rincian.length} penerima`" lanjut="Dokumen Pelengkap" @lanjut="bukaDok('pencairan')" @close="viewer = null">
+      <DokViewer v-if="viewer === 'pengajuan'" title="Dokumen Pengajuan" :sub="`${doc.id} · ${rincian.length} penerima`" :lanjut="sudahTtd ? '' : 'Dokumen Pelengkap'" @lanjut="bukaDok('pencairan')" @close="viewer = null">
         <div class="dp" data-test="isi-pengajuan">
           <div class="dp-kop"><h3>DOKUMEN PENGAJUAN</h3><p>{{ doc.jenis || "-" }} · {{ (doc.metode || "").replace(/\s+/g, " ").trim() }}</p></div>
           <dl class="ma-kv">
@@ -438,20 +480,54 @@ watch(() => props.id, load);
           <h4 class="dp-h">Rincian Biaya</h4>
           <RincianList :rincian="rincian" :perjalanan="perjalanan" ringkas />
           <!-- Hasil OCR (pencocokan bukti) tidak ditampilkan di Approval; hanya di Verifikasi -->
+          <div class="dp-ttd" data-test="ttd-pengajuan">
+            <p class="dp-ttd-judul">Tanda Tangan Elektronik</p>
+            <template v-if="doc.tte">
+              <div class="ax-qr-bingkai"><QrTte :kode="doc.tte.kode" :nama="doc.tte.nama" :jabatan="doc.tte.jabatan" :waktu="doc.tte.waktu" /></div>
+              <router-link :to="{ name: 'cek-tte', params: { kode: doc.tte.kode } }" class="ax-link">Cek keaslian ›</router-link>
+            </template>
+            <p v-else-if="sudahTtd" class="ax-catatan">Disetujui {{ doc.penyetuju ? `oleh ${doc.penyetuju} ` : "" }}sebelum fitur tanda tangan elektronik tersedia.</p>
+            <p v-else class="dp-ttd-kosong">Belum ditandatangani</p>
+          </div>
           <p class="dp-akhir" data-test="akhir-pengajuan">— Akhir Dokumen Pengajuan —</p>
         </div>
       </DokViewer>
       <DokViewer v-if="viewer === 'pencairan'" title="Dokumen Pelengkap" :sub="`${doc.id} · ${jumlahPencairan} dokumen`" @close="viewer = null">
         <PdfHalaman :url="urlPdf" @siap="pdfSiap = true" @gagal="pdfGagal = $event" />
-        <p v-if="pdfSiap" class="dp-akhir" data-test="akhir-pencairan">— Akhir Dokumen Pelengkap —</p>
+        <template v-if="pdfSiap || pdfGagal">
+          <div class="dp-ttd" data-test="ttd-pencairan">
+              <p class="dp-ttd-judul">Tanda Tangan Elektronik</p>
+              <template v-if="doc.tte">
+                <div class="ax-qr-bingkai"><QrTte :kode="doc.tte.kode" :nama="doc.tte.nama" :jabatan="doc.tte.jabatan" :waktu="doc.tte.waktu" /></div>
+                <router-link :to="{ name: 'cek-tte', params: { kode: doc.tte.kode } }" class="ax-link">Cek keaslian ›</router-link>
+              </template>
+              <p v-else-if="sudahTtd" class="ax-catatan">Disetujui {{ doc.penyetuju ? `oleh ${doc.penyetuju} ` : "" }}sebelum fitur tanda tangan elektronik tersedia.</p>
+              <p v-else class="dp-ttd-kosong">Belum ditandatangani</p>
+            </div>
+          <p class="dp-akhir" data-test="akhir-pencairan">— Akhir Dokumen Pelengkap —</p>
+        </template>
       </DokViewer>
 
-      <BottomSheet v-if="sheetTte && tte" title="Tanda Tangan Elektronik" @close="sheetTte = false">
-        <p class="ax-lbl">Preview QR TTE</p>
-        <div class="ax-qr-bingkai"><QrTte :kode="tte.kode" :nama="tte.nama" :jabatan="tte.jabatan" /></div>
-        <p class="ax-catatan">Dengan menandatangani, Anda menyetujui pengajuan {{ doc.id }} sebesar {{ formatRupiah(doc.nominal) }}.</p>
+      <BottomSheet v-if="sheetTte" title="Tanda Tangan Elektronik" @close="tutupTte">
+        <!-- Langkah 2: pratinjau QR setelah password benar -->
+        <template v-if="tte">
+          <p class="ax-lbl">Preview QR TTE</p>
+          <div class="ax-qr-bingkai"><QrTte :kode="tte.kode" :nama="tte.nama" :jabatan="tte.jabatan" /></div>
+          <p class="ax-catatan">Dengan menandatangani, Anda menyetujui pengajuan {{ doc.id }} sebesar {{ formatRupiah(doc.nominal) }}.</p>
+        </template>
+        <!-- Langkah 1: password dulu -->
+        <form v-else class="ax-pw" @submit.prevent="cekPasswordTte">
+          <p class="ax-lbl">Masukkan password Anda untuk melanjutkan tanda tangan pengajuan {{ doc.id }}.</p>
+          <label class="fm-lbl" for="pw-tte">Password</label>
+          <div class="ax-pw-isi">
+            <input id="pw-tte" v-model="passwordTte" autofocus :type="lihatPassword ? 'text' : 'password'" class="fm-input" autocomplete="current-password" placeholder="Masukkan password untuk tanda tangan" :aria-invalid="!!errPassword" data-test="password-tte" @input="errPassword = ''" />
+            <button type="button" class="ax-pw-lihat" :aria-label="lihatPassword ? 'Sembunyikan password' : 'Tampilkan password'" @click="lihatPassword = !lihatPassword"><Ikon :n="lihatPassword ? 'mataTutup' : 'mata'" :s="20" /></button>
+          </div>
+          <p v-if="errPassword" class="ax-pw-err" role="alert" data-test="password-err">{{ errPassword }}</p>
+        </form>
         <template #footer>
-          <button type="button" class="ax-btn penuh" :disabled="busy" data-test="tanda-tangan" @click="tandaTangan"><Ikon n="pena" :s="18" />{{ busy ? "Memproses..." : "Tanda Tangan" }}</button>
+          <button v-if="!tte" type="button" class="ax-btn penuh" :disabled="busy || !passwordTte" data-test="cek-password" @click="cekPasswordTte">{{ busy ? "Memeriksa..." : "Lanjut" }}</button>
+          <button v-else type="button" class="ax-btn penuh" :disabled="busy" data-test="tanda-tangan" @click="tandaTangan"><Ikon n="pena" :s="18" />{{ busy ? "Memproses..." : "Tanda Tangan" }}</button>
         </template>
       </BottomSheet>
 

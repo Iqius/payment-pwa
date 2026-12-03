@@ -122,3 +122,17 @@
 .dv-head .dv-judul p{color:var(--ax-mu)}
 .dv-foot .fm-btn.primary{background:var(--ax);border-color:var(--ax)}
 .dv-ok{color:var(--ax-hj-tx)}
+
+/* Password sebelum TTE */
+.ax-pw{margin-top:14px}
+.ax-pw-isi{position:relative;display:flex;align-items:center}
+.ax-pw-isi .fm-input{flex:1;padding-right:44px}
+.ax-pw-lihat{position:absolute;right:4px;border:0;background:none;color:var(--ax-mu);padding:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.ax-pw-lihat:hover,.ax-pw-lihat:focus-visible{color:var(--ax-d)}
+.ax-pw-err{margin:6px 2px 0;color:#b91c1c;font-size:12.5px}
+
+/* Blok TTD di bawah Dokumen Pengajuan & Dokumen Pelengkap */
+.dp-ttd{margin:18px 0 0;padding-top:14px;border-top:1px dashed #cbd5e1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.dp-ttd-judul{margin:0;font-size:13px;font-weight:600;color:#374151}
+.dp-ttd .ax-qr-bingkai{background:#fff;width:100%}
+.dp-ttd-kosong{margin:0;padding:22px 16px;width:100%;max-width:300px;box-sizing:border-box;border:1.5px dashed #cbd5e1;border-radius:6px;text-align:center;color:#64748b;font-size:13px}
